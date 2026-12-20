@@ -12,7 +12,9 @@ jl.include(os.path.join(base_dir, "vector_engine", "backend2.jl"))
 jl.include(os.path.join(engine_path, "backend.jl"))
 jl.include(os.path.join(engine_path, "RDIS.jl"))
 jl.include(os.path.join(decomp_path, "LU_QR.jl"))
+jl.include(os.path.join(decomp_path, "SVD.jl"))
 jl.include(os.path.join(base_dir, "eigen", "eigen.jl"))
+jl.include(os.path.join(base_dir, "applied_mathematics", "linear_regression.jl"))
 
 print("Julia computation pipelines successfully inter-linked!")
 
