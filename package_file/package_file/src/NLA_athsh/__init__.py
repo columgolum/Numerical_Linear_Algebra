@@ -15,6 +15,7 @@ jl.include(os.path.join(decomp_path, "LU_QR.jl"))
 jl.include(os.path.join(decomp_path, "SVD.jl"))
 jl.include(os.path.join(base_dir, "eigen", "eigen.jl"))
 jl.include(os.path.join(base_dir, "applied_mathematics", "linear_regression.jl"))
+jl.include(os.path.join(engine_path, "substitutions.jl"))
 
 print("Julia computation pipelines successfully inter-linked!")
 
