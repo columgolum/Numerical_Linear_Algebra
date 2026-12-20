@@ -6,7 +6,7 @@ function Hessenberg_form(M_raw :: AbstractMatrix{<:Number})
     H = Float64.(M_raw)
     sz = size(H)
     if sz[1] != sz[2] 
-        throw("Hessenberg matrix requires square matrices")
+        throw(ArguementError("Hessenberg matrix requires square matrices"))
     end
     
     if sz[1] > 2
