@@ -80,4 +80,22 @@ class mat ():
         return [mat(v) for v in eigenvectors], eigenvalues
     def scale(u, s):
         return mat(jl.scale(u.iter(), s))
-    
+    def augment(u, b):
+        # [A | b] : b (a column mat) is added as the last column
+        return mat(jl.augment(u.iter(), b.iter()))
+    def solve(u, b, mode="QR"): # if the matrix is not augmented then use this 
+        # solves A x = b, same output as solveLSE
+        return u.augment(b).solveLSE(mode)
+    def back_substitution(R, c):
+        # solves R x = c for an upper triangular R
+        return mat(jl.back_substitution(R.iter(), c.iter()))
+    def forward_substitution(L, b):
+        # solves L y = b for a lower triangular L
+        return mat(jl.forward_substitution(L.iter(), b.iter()))
+    def SVD(u):
+        U, Sigma, V, rank = jl.SVD(u.iter())
+        return mat(U), mat(Sigma), mat(V), rank
+    def linear_regression(X, y, mode="QR", intercept=True):
+        return mat(jl.linear_regression(X.iter(), y.iter(), mode=jl.String(mode), intercept=jl.Bool(intercept)))
+    def predict(X, b, intercept=True):
+        return mat(jl.predict_linear(X.iter(), b.iter(), intercept=jl.Bool(intercept)))
