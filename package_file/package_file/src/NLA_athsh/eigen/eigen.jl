@@ -10,7 +10,7 @@ function Hessenberg_form(M_raw :: AbstractMatrix{<:Number})
     end
     
     if sz[1] > 2
-     @inbounds @simd for i in 1:1:(sz[1]-2)
+     @inbounds for i in 1:1:(sz[1]-2)
             # we only go up to sz[1]-2 because the last two columns don't need to be changed
             column_vec = @view H[i+1:sz[1], i] # selecting the sub-column for householder
             
@@ -176,7 +176,7 @@ function ref_eigen(M::Matrix{<:Number}; tol::Float64=1e-10)
         
         # Scan ALL rows below row i in the current column h
         segment = @view U[i+1:sz[1], h]
-      @inbounds @simd for meow in 1:1:sz[1]-i
+      @inbounds  for meow in 1:1:sz[1]-i
             temp = abs(segment[meow]) 
             if temp > pivot # partial pivoting is occurring here
                 pivot = temp
