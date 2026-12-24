@@ -41,16 +41,21 @@ class mat ():
     then i changes and we move to the next column ( then above 2 steps are repeated)'''
     def __add__(u,v):
         return mat((jl.add(u.iter(),v.iter())))
+        
     def __sub__(u,v):
         return mat((jl.sub(u.iter(),v.iter())))
+        
     def trace(u):
         return jl.trace(u.iter())
+        
     def ref(u):
        output,rank,nullity = jl.ref(u.iter())
        return mat(output),rank,nullity
+        
     def rref(u):
         output,rank,nullity = jl.rref(u.iter())
         return mat(output),rank,nullity
+        
     def solveLSE(self, mode):
         result = jl.solveLSE(self.iter(),jl.String(mode))
         if len(result) == 1:
@@ -69,45 +74,63 @@ class mat ():
         if isinstance(out, str) or jl.isa(out, jl.AbstractString):
             return str(out)
         return mat(out)
+        
     def det(u):
         return jl.det(u.iter())
+        
     def LU(u):
         P,L,U,rank = jl.LU(u.iter())
         return mat(P), mat(L), mat(U), rank
+        
     def QR(u):
         Q,R = jl.QR(u.iter())
         return mat(Q), mat(R)
+        
     def eigenvalues(u):
         return jl.eigenvalues(u.iter())
+        
     def eigenvectors(u):
         return [mat(v) for v in jl.eigenvectors(u.iter())]
+        
     def eigen(u):
         eigenvalues, eigenvectors = jl.eigenvalues(u.iter()), jl.eigenvectors(u.iter())
         return [mat(v) for v in eigenvectors], eigenvalues
+        
     def scale(u, s):
         return mat(jl.scale(u.iter(), s))
+        
     def augment(u, b):
         # [A | b] : b (a column mat) is added as the last column
         return mat(jl.augment(u.iter(), b.iter()))
+        
     def solve(u, b, mode="QR"): # if the matrix is not augmented then use this 
         # solves A x = b, same output as solveLSE
         return u.augment(b).solveLSE(mode)
+        
     def back_substitution(R, c):
         # solves R x = c for an upper triangular R
         return mat(jl.back_substitution(R.iter(), c.iter()))
+        
     def forward_substitution(L, b):
         # solves L y = b for a lower triangular L
         return mat(jl.forward_substitution(L.iter(), b.iter()))
+        
     def SVD(u):
         U, Sigma, V, rank = jl.SVD(u.iter())
         return mat(U), mat(Sigma), mat(V), rank
+        
     def linear_regression(X, y, mode="QR", intercept=True):
         return mat(jl.linear_regression(X.iter(), y.iter(), mode=jl.String(mode), intercept=jl.Bool(intercept)))
+        
     def predict(X, b, intercept=True):
         return mat(jl.predict_linear(X.iter(), b.iter(), intercept=jl.Bool(intercept)))
-
+        
     def psuedo_inv(self):
         return jl.pseudo_inv(self.iter())
+
+    def rank(self):
+        return self.SVD[3]
+        
         
 
         
