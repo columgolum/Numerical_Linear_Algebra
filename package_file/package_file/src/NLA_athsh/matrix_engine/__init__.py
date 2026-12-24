@@ -98,3 +98,12 @@ class mat ():
         return mat(jl.linear_regression(X.iter(), y.iter(), mode=jl.String(mode), intercept=jl.Bool(intercept)))
     def predict(X, b, intercept=True):
         return mat(jl.predict_linear(X.iter(), b.iter(), intercept=jl.Bool(intercept)))
+        
+def identity(self):
+    return mat(jl.Identity_matrix(self))
+
+
+def zeros(m, n):
+    return mat(jl.zero_matrix(jl.Float64, m, n))
+        
+        
