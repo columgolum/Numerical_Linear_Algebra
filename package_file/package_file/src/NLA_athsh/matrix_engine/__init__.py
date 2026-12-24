@@ -1,5 +1,4 @@
 from juliacall import Main as jl
-# NLA_atsh.vector_engine ki jagah do dots (..) ka use karein parent folder par jaane ke liye
 from ..vector_engine import vec
 
 
