@@ -6,6 +6,10 @@ function Identity_matrix(n::Int)
     return I_n
 end
 
+function zero_matrix(m::Int,n::Int)
+    Z_mn = zeros(Float64, m, n)
+    return Z_mn
+
 function Givens_rotation(a::Float64, b::Float64)
     # Returns c and s such that    [ c  s ] [a]   [r]
     #                              [-s  c ] [b] = [0]     where r = sqrt(a^2 + b^2)
