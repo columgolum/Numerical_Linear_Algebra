@@ -30,8 +30,13 @@ class mat ():
     def transpose(self):
        return mat(jl.transpose_(self.iter()))
     
-    def __mul__(u,v): 
-        return mat(jl.matmult(u.iter(),v.iter()))
+    def __mul__(u,v):
+        if isinstance(v, mat):            # A * B : matrix product
+            return mat(jl.matmult(u.iter(),v.iter()))
+        return u.scale(v)                 # A * 3
+
+    def __rmul__(u, s):                   # 3 * A
+        return u.scale(s)
 
     ''' in julia matrix multiplication
     first column is build first ( using the 3rd loop { k is changing fastest})
@@ -42,6 +47,27 @@ class mat ():
         
     def __sub__(u,v):
         return mat((jl.sub(u.iter(),v.iter())))
+
+    def __getitem__(self, idx):
+        i, j = idx
+        rows, cols = self.dim()[0], self.dim()[1]
+        if not (0 <= i < rows and 0 <= j < cols):
+            raise IndexError("Matrix index out of range")
+        return self.iter()[i, j]
+
+    def col(self, j):
+        rows, cols = self.dim()[0], self.dim()[1]
+        if not (0 <= j < cols):
+            raise IndexError("Column index out of range")
+        A = self.iter()
+        return mat(*[A[i, j] for i in range(rows)])  
+
+    def row(self, i):
+        rows, cols = self.dim()[0], self.dim()[1]
+        if not (0 <= i < rows):
+            raise IndexError("Row index out of range")
+        A = self.iter()
+        return mat([A[i, j] for j in range(cols)])   
         
     def trace(u):
         return jl.trace(u.iter())
