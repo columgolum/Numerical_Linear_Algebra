@@ -9,6 +9,7 @@ end
 function zero_matrix(m::Int,n::Int)
     Z_mn = zeros(Float64, m, n)
     return Z_mn
+end
 
 function Givens_rotation(a::Float64, b::Float64)
     # Returns c and s such that    [ c  s ] [a]   [r]
