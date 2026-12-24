@@ -1,6 +1,13 @@
 from juliacall import Main as jl
 from ..vector_engine import vec
 
+def identity(self):
+    return mat(jl.Identity_matrix(self))
+
+
+def zeros(m, n):
+    return mat(jl.zero_matrix(jl.Float64, m, n))
+
 
 class mat ():
     def __init__(self, *rv): # rv = row vectors
@@ -98,12 +105,10 @@ class mat ():
         return mat(jl.linear_regression(X.iter(), y.iter(), mode=jl.String(mode), intercept=jl.Bool(intercept)))
     def predict(X, b, intercept=True):
         return mat(jl.predict_linear(X.iter(), b.iter(), intercept=jl.Bool(intercept)))
+
+    def psuedo_inv(self):
+        return jl.pseudo_inv(self.iter())
         
-def identity(self):
-    return mat(jl.Identity_matrix(self))
 
-
-def zeros(m, n):
-    return mat(jl.zero_matrix(jl.Float64, m, n))
         
         
