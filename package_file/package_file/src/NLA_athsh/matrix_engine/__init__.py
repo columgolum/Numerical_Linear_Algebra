@@ -123,7 +123,7 @@ class mat ():
     def predict(X, b, intercept=True):
         return mat(jl.predict_linear(X.iter(), b.iter(), intercept=jl.Bool(intercept)))
         
-    def psuedo_inv(self):
+    def pseudo_inv(self):
         return mat(jl.pseudo_inv(self.iter()))
 
     def rank(self):
