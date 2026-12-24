@@ -1,14 +1,12 @@
 from juliacall import Main as jl
 from ..vector_engine import vec
 
-def identity(self):
-    return mat(jl.Identity_matrix(self))
-
+def identity(n):
+    return mat(jl.Identity_matrix(n))
 
 def zeros(m, n):
-    return mat(jl.zero_matrix(jl.Float64, m, n))
-
-
+    return mat(jl.zero_matrix( m, n))
+    
 class mat ():
     def __init__(self, *rv): # rv = row vectors
         # If Julia gives exactly one matrix/column vector, then it converts it to a matrix
@@ -126,10 +124,10 @@ class mat ():
         return mat(jl.predict_linear(X.iter(), b.iter(), intercept=jl.Bool(intercept)))
         
     def psuedo_inv(self):
-        return jl.pseudo_inv(self.iter())
+        return mat(jl.pseudo_inv(self.iter()))
 
     def rank(self):
-        return self.SVD[3]
+        return self.SVD()[3]
         
         
 
