@@ -55,6 +55,24 @@ class mat ():
             raise IndexError("Matrix index out of range")
         return self.iter()[i, j]
 
+    def __neg__(u):                      
+        return u.scale(-1)
+
+    def __truediv__(u, s):               
+        if isinstance(s, mat):           
+            return NotImplemented
+        return u.scale(1 / s)
+
+    def __len__(self):                    
+        return self.dim()[0]
+
+    def __setitem__(self, idx, x):        
+        i, j = idx
+        rows, cols = self.dim()[0], self.dim()[1]
+        if not (0 <= i < rows and 0 <= j < cols):
+            raise IndexError("Matrix index out of range")
+        self.iter()[i, j] = x
+
     def col(self, j):
         rows, cols = self.dim()[0], self.dim()[1]
         if not (0 <= j < cols):
