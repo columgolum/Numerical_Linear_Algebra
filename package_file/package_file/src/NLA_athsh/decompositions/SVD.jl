@@ -233,3 +233,21 @@ function SVD(M_raw :: AbstractMatrix{<:Number}; tol=1e-14, max_iter=500)
     end
     return U, Sigma, V, rank
 end
+
+function pseudo_inv(A::AbstractMatrix{<:Number})
+    U, S, V, rank = SVD(A)
+    U = Matrix(transpose(U))
+    S = Matrix(transpose(S))              
+    for k in 1:1:minimum(size(S))
+        if k <= rank
+            S[k, k] = 1 / S[k, k]         
+        else
+            S[k, k] = 0.0                 
+        end
+    end
+    X = V * S * U
+    return X
+end
+                
+    
+    
