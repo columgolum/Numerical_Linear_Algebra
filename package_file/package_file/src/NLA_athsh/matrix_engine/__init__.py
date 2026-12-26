@@ -39,7 +39,7 @@ class mat ():
         if copy:                          # a fresh copy: Julia makes it, NumPy looks at it without copying again
             return np.asarray(jl.broadcast(jl.Float64, A))
         if not jl.isa(A, jl.Matrix[jl.Float64]):
-            raise ValueError("copy=False needs a mat that holds a Float64 matrix (from_array makes one). "
+            raise ValueError("copy=False needs a mat that holds a Float64 matrix (to_mat() makes one). "
                              "This mat holds Number entries, use copy=True")
         return np.asarray(A)              # a view: NumPy and this mat use the same memory
 
