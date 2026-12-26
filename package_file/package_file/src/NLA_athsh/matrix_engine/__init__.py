@@ -14,11 +14,11 @@ def to_mat(a):
     if a.ndim == 1:
         a = a.reshape(-1, 1)
     elif a.ndim != 2:
-        raise ValueError("from_array needs a 1-D or 2-D array")
+        raise ValueError("to_mat needs a 1-D or 2-D array")
     m, n = a.shape
     J = jl.zeros(m, n)               # a Julia Matrix{Float64}
     np.asarray(J)[:] = a             # one bulk copy into Julia's memory
-    return mat(J, as_is=True)        # keep the Float64 array, so to_numpy(copy=False) can share it
+    return mat(J)
     
 class mat ():
     def __init__(self, *rv): # rv = row vectors
