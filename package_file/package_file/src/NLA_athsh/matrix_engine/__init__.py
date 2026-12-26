@@ -7,24 +7,18 @@ def identity(n):
 def zeros(m, n):
     return mat(jl.zero_matrix( m, n))
 
-def to_numpy(self, copy=True):
-        import numpy as np
-        A = self.iter()
-        if copy:                          # a fresh copy: Julia makes it, NumPy looks at it without copying again
-            return np.asarray(jl.broadcast(jl.Float64, A))
-        if not jl.isa(A, jl.Matrix[jl.Float64]):
-            raise ValueError("copy=False needs a mat that holds a Float64 matrix (from_array makes one). "
-                             "This mat holds Number entries, use copy=True")
-        return np.asarray(A)              # a view: NumPy and this mat use the same memory
-
-    def __array__(self, dtype=None, copy=None):
-        import numpy as np
-        a = self.to_numpy(copy=(copy is not False))     # copy=False gives a view, or a ValueError
-        if dtype is not None and np.dtype(dtype) != a.dtype:
-            if copy is False:
-                raise ValueError("changing the dtype needs a copy")
-            a = a.astype(dtype)
-        return a
+def to_mat(a):
+    # NumPy array (or list) -> mat.  A 1-D array of length N becomes an N x 1 column.
+    import numpy as np                # NumPy is only needed if you call this function
+    a = np.asarray(a, dtype=np.float64)
+    if a.ndim == 1:
+        a = a.reshape(-1, 1)
+    elif a.ndim != 2:
+        raise ValueError("from_array needs a 1-D or 2-D array")
+    m, n = a.shape
+    J = jl.zeros(m, n)               # a Julia Matrix{Float64}
+    np.asarray(J)[:] = a             # one bulk copy into Julia's memory
+    return mat(J, as_is=True)        # keep the Float64 array, so to_numpy(copy=False) can share it
     
 class mat ():
     def __init__(self, *rv): # rv = row vectors
