@@ -21,4 +21,4 @@ print("Julia computation pipelines successfully inter-linked!")
 
 # Expose package classes to the top-level namespace
 from .vector_engine import vec
-from .matrix_engine import mat, identity, zeros, t0_mat
+from .matrix_engine import mat, identity, zeros, to_mat
