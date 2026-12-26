@@ -6,6 +6,25 @@ def identity(n):
 
 def zeros(m, n):
     return mat(jl.zero_matrix( m, n))
+
+def to_numpy(self, copy=True):
+        import numpy as np
+        A = self.iter()
+        if copy:                          # a fresh copy: Julia makes it, NumPy looks at it without copying again
+            return np.asarray(jl.broadcast(jl.Float64, A))
+        if not jl.isa(A, jl.Matrix[jl.Float64]):
+            raise ValueError("copy=False needs a mat that holds a Float64 matrix (from_array makes one). "
+                             "This mat holds Number entries, use copy=True")
+        return np.asarray(A)              # a view: NumPy and this mat use the same memory
+
+    def __array__(self, dtype=None, copy=None):
+        import numpy as np
+        a = self.to_numpy(copy=(copy is not False))     # copy=False gives a view, or a ValueError
+        if dtype is not None and np.dtype(dtype) != a.dtype:
+            if copy is False:
+                raise ValueError("changing the dtype needs a copy")
+            a = a.astype(dtype)
+        return a
     
 class mat ():
     def __init__(self, *rv): # rv = row vectors
@@ -19,6 +38,25 @@ class mat ():
         
     def iter(self):
         return self.__rv  
+
+    def to_numpy(self, copy=True):
+        import numpy as np
+        A = self.iter()
+        if copy:                          # a fresh copy: Julia makes it, NumPy looks at it without copying again
+            return np.asarray(jl.broadcast(jl.Float64, A))
+        if not jl.isa(A, jl.Matrix[jl.Float64]):
+            raise ValueError("copy=False needs a mat that holds a Float64 matrix (from_array makes one). "
+                             "This mat holds Number entries, use copy=True")
+        return np.asarray(A)              # a view: NumPy and this mat use the same memory
+
+    def __array__(self, dtype=None, copy=None):
+        import numpy as np
+        a = self.to_numpy(copy=(copy is not False))     # copy=False gives a view, or a ValueError
+        if dtype is not None and np.dtype(dtype) != a.dtype:
+            if copy is False:
+                raise ValueError("changing the dtype needs a copy")
+            a = a.astype(dtype)
+        return a
         
     def __repr__(self):
         # Leveraging Julia's own function 
