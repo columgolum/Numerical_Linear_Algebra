@@ -18,12 +18,18 @@ def to_mat(a):
     m, n = a.shape
     J = jl.zeros(m, n)               # a Julia Matrix{Float64}
     np.asarray(J)[:] = a             # one bulk copy into Julia's memory
-    return mat(J)
+    return mat(J, as_it_is=True)        # keep the Float64 array, so to_numpy(copy=False) can share it
     
 class mat ():
-    def __init__(self, *rv): # rv = row vectors
+    def __init__(self, *rv, as_it_is=False): # rv = row vectors
+        # as_it_is=True : point at the given Julia Matrix, no conversion and no copy
+        if as_it_is:
+            if len(rv) != 1 or "juliacall" not in str(type(rv[0])) or not jl.isa(rv[0], jl.Matrix):
+                raise ValueError("as_it_is=True needs exactly one Julia Matrix")
+            self.__rv = rv[0]
+
         # If Julia gives exactly one matrix/column vector, then it converts it to a matrix
-        if len(rv) == 1 and "juliacall" in str(type(rv[0])):
+        elif len(rv) == 1 and "juliacall" in str(type(rv[0])):
             self.__rv = jl.convert(jl.Matrix[jl.Number], rv[0])
             
         # if multiple items are pass by julia then it horizontally concatenates them and then transposes the result to get a matrix
