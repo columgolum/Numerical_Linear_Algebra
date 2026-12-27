@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Julia
+Manifest.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
