@@ -5,21 +5,43 @@ How to install `NLA_athsh`, check that it works, and fix the usual problems. The
 ## What you need
 
 * **Python 3.10 or newer.**
-* **Julia.** If no Julia is found on your computer, `juliacall` downloads one the first time you import the package (this needs internet). You can also install Julia yourself from <https://julialang.org/downloads/>.
+* **Julia** (tested with 1.11). Step 1 below installs it. If no Julia is found on your computer, `juliacall` also tries to download one the first time you import the package (this needs internet), but installing it yourself is more reliable.
 * **NumPy** is optional. It is needed only for `to_mat`, `to_numpy`, and for running the tests and benchmarks.
 
 ## Install
 
-Use a virtual environment, so that the package does not mix with other projects.
+**1. Install Julia** (skip this if `julia --version` already works)
 
-**1. Get the code**
+Windows (Command Prompt or PowerShell):
+
+```
+winget install julia -s msstore
+```
+
+Linux / macOS:
+
+```
+curl -fsSL https://install.julialang.org | sh
+```
+
+Both install `juliaup`, the official Julia installer and version manager. **Close the terminal and open a new one**, then check:
+
+```
+julia --version
+```
+
+It should print a version number (for example `julia version 1.11.x`). Other ways to install Julia are on <https://julialang.org/downloads/>.
+
+Use a virtual environment for the Python part, so that the package does not mix with other projects.
+
+**2. Get the code**
 
 ```
 git clone https://github.com/columgolum/Numerical_Linear_Algebra.git
 cd Numerical_Linear_Algebra
 ```
 
-**2. Make and activate a virtual environment**
+**3. Make and activate a virtual environment**
 
 Windows (Command Prompt):
 
@@ -35,7 +57,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-**3. Install the package**
+**4. Install the package**
 
 ```
 cd package_file/package_file
@@ -92,7 +114,7 @@ This writes tables into `benchmarks/results/`. Without `--quick` it takes longer
 | `ModuleNotFoundError: No module named 'NLA_athsh'` | The virtual environment is not active, or you installed in another one. Activate `.venv` and run `pip install -e .` again in `package_file/package_file`. |
 | `ImportError` mentioning NumPy | You called `to_mat` or `to_numpy` without NumPy. Run `pip install numpy`. |
 | `pytest: command not found` | Run `pip install -e ".[test]"` (or `pip install pytest numpy`). |
-| Julia cannot be found or downloaded | Install Julia from julialang.org and make sure `julia` works in a terminal. Without internet `juliacall` cannot download Julia. |
+| Julia cannot be found or downloaded | Install Julia (step 1) and make sure `julia --version` works in a **new** terminal. Without internet `juliacall` cannot download Julia. |
 | A path with spaces gives errors on Windows | Put the path in quotes, for example `cd "C:\Users\my name\project"`. |
 
 ## Uninstall
