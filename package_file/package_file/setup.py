@@ -8,8 +8,11 @@ setup(
     install_requires=[
         "juliacall>=0.9.14",
     ],
+    extras_require={
+        "numpy": ["numpy"],
+        "test": ["pytest", "numpy"],
+    },
     package_data={
-        # This tells setuptools to include all .jl files and json files in all subfolders
         "": ["*.jl", "*/*.jl", "juliapkg.json"],
     },
     include_package_data=True,
